@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Footer del panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<footer style="width: 100%; border-top: 1px solid #DCE5DF; background: #F6F8F5; font-family: Inter, system-ui, sans-serif; color: #4A5A52;">
+  <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; font-size: 14px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px;">
+      <span style="font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: #0F1A14;">resi<span style="color: #0A7D48;">AI</span></span>
+      <span>Gastos por chat, con inteligencia artificial.</span>
+    </div>
+    <nav aria-label="Pie de página" style="display: flex; flex-wrap: wrap; gap: 4px 20px;">
+      <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; color: #4A5A52; text-decoration: none;">Ayuda</a>
+      <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; color: #4A5A52; text-decoration: none;">Términos</a>
+      <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; color: #4A5A52; text-decoration: none;">Privacidad</a>
+      <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; color: #4A5A52; text-decoration: none;">[EMAIL DE SOPORTE]</a>
+    </nav>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":101}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

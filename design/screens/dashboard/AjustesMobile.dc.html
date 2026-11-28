@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Ajustes mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{--s100:#F6F8F5;--s000:#FFFFFF;--s200:#EDF2EE;--inv:#0F1A14;--ink:#0F1A14;--muted:#3D4B44;--subtle:#4A5A52;--inkinv:#FFFFFF;--inkinvm:#C9D6CE;--border:#DCE5DF;--border2:#B7C4BC;--brand:#0A7D48;--brand2:#065C34;--tint:#DDF5E8;--mint:#7CF0B4;--disp:"Plus Jakarta Sans",Inter,system-ui,sans-serif;--sans:Inter,system-ui,sans-serif}
+a{color:#0A7D48}a:hover{color:#065C34}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden; background: var(--s100); color: var(--ink); font-family: var(--sans);">
+  <dc-import name="MobileHeader" hint-size="100%,64px"></dc-import>
+
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px;">
+    <section style="flex: none; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 24px; background: var(--s000); border: 1px solid var(--border);">
+      <div aria-hidden="true" style="width: 52px; height: 52px; flex: none; border-radius: 999px; background: var(--tint); color: var(--brand2); display: flex; align-items: center; justify-content: center; font-family: var(--disp); font-size: 18px; font-weight: 800;">[N]</div>
+      <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+        <h1 style="margin: 0; font-size: 16px; font-weight: 600;">[NOMBRE] [APELLIDO]</h1>
+        <span style="font-size: 13px; color: var(--subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">[EMAIL]</span>
+      </div>
+    </section>
+
+    <section style="flex: none; padding: 18px; border-radius: 24px; background: var(--inv); color: var(--inkinv); display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-family: var(--disp); font-size: 17px; font-weight: 700; letter-spacing: -0.02em;">Telegram</h2>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--inkinvm);">Vinculá tu Telegram para anotar gastos con @resiai_bot. Si ya lo hiciste, no hace falta repetirlo.</p>
+      <a href="#" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; background: var(--mint); color: var(--inv); font-size: 14px; font-weight: 600; text-decoration: none;">Generar código</a>
+    </section>
+
+    <section style="flex: none; display: flex; flex-direction: column; gap: 8px;">
+      <h2 style="margin: 0; padding: 0 4px; font-family: var(--disp); font-size: 16px; font-weight: 700; letter-spacing: -0.02em;">Cuenta y ayuda</h2>
+      <div style="display: flex; flex-direction: column; border-radius: 20px; background: var(--s000); border: 1px solid var(--border); overflow: hidden;">
+        <sc-for list="{{links}}" as="l" hint-placeholder-count="4">
+          <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-top: {{l.divider}}; color: var(--ink); text-decoration: none; font-size: 15px;">
+            <span style="flex: 1 1 auto;">{{l.label}}</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5A52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="m9 6 6 6-6 6"></path></svg>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="flex: none; padding: 16px; border-radius: 20px; border: 1px dashed var(--border2); display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <h2 style="margin: 0; font-family: var(--disp); font-size: 16px; font-weight: 700; letter-spacing: -0.02em;">Próximamente</h2>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted);">Desvincular Telegram, avisos de límites, descargar tus gastos en CSV y eliminar tu cuenta.</p>
+    </section>
+
+    <button type="button" style="flex: none; min-height: 48px; border-radius: 999px; border: 1px solid var(--border2); background: var(--s000); color: var(--ink); font: 600 14px var(--sans);">Cerrar sesión</button>
+  </div>
+
+  <dc-import name="MobileTabBar" active="ajustes" hint-size="100%,73px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// v1 scope: account data comes from the Keycloak token; Telegram linking uses POST /api/link-codes.
+class Component extends DCLogic {
+  renderVals() {
+    const links = ['Editar datos', 'Cambiar contraseña', 'Ayuda', 'Términos y privacidad']
+      .map((label, i) => ({ label, divider: i === 0 ? '0' : '1px solid #DCE5DF' }));
+    return { links };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Límites</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{--s100:#F6F8F5;--s000:#FFFFFF;--s200:#EDF2EE;--inv:#0F1A14;--ink:#0F1A14;--muted:#3D4B44;--subtle:#4A5A52;--inkinv:#FFFFFF;--inkinvm:#C9D6CE;--border:#DCE5DF;--border2:#B7C4BC;--brand:#0A7D48;--brand2:#065C34;--tint:#DDF5E8;--mint:#7CF0B4;--disp:"Plus Jakarta Sans",Inter,system-ui,sans-serif;--sans:Inter,system-ui,sans-serif}
+a{color:#0A7D48}a:hover{color:#065C34}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="min-height: 1100px; background: var(--s100); color: var(--ink); font-family: var(--sans); display: flex; flex-direction: column;">
+  <dc-import name="Header" active="limites" hint-size="100%,77px"></dc-import>
+
+  <div style="flex: 1 0 auto; width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 56px; display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: var(--brand);">NOVIEMBRE 2026</div>
+      <h1 style="margin: 0; font-family: var(--disp); font-size: 30px; font-weight: 800; letter-spacing: -0.02em;">Límites</h1>
+      <p style="margin: 0; font-size: 16px; color: var(--muted);">Poné un tope mensual por categoría. Se reinicia el 1 de cada mes.</p>
+    </div>
+
+    <sc-if value="{{ready}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+      <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+
+        <section aria-label="Total" style="padding: 24px 28px; border-radius: 28px; background: var(--inv); color: var(--inkinv); display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;">
+            <div style="font-size: 14px; font-weight: 600; color: var(--inkinvm);">Usado de tus límites</div>
+            <div style="font-size: 12px; font-weight: 600; color: var(--mint);">Día 17 de 30</div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;">
+            <span class="num" style="font-family: var(--disp); font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1;">{{total.used}}</span>
+            <span class="num" style="font-size: 16px; color: var(--inkinvm);">de {{total.limit}}</span>
+          </div>
+          <div style="position: relative; height: 12px; border-radius: 999px; background: #23302A; overflow: hidden;">
+            <div style="height: 100%; border-radius: 999px; background: var(--mint); width: {{total.pct}};"></div>
+          </div>
+          <div style="font-size: 12px; color: var(--inkinvm);">Llevás el {{total.pctLabel}} usado con el 57 % del mes transcurrido.</div>
+        </section>
+
+        <section style="display: flex; flex-direction: column; gap: 10px;">
+          <h2 style="margin: 0; padding: 0 8px; font-family: var(--disp); font-size: 18px; font-weight: 700; letter-spacing: -0.02em;">Con límite</h2>
+          <div style="display: flex; flex-direction: column; border-radius: 24px; background: var(--s000); border: 1px solid var(--border); overflow: hidden;">
+            <sc-for list="{{withLimit}}" as="c" hint-placeholder-count="3">
+              <article style="display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border-top: {{c.divider}}; background: {{c.rowBg}};">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <dc-import name="CatIcon" cat="{{c.name}}" size="44" hint-size="44px,44px"></dc-import>
+                  <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;"><span style="font-size: 15px; font-weight: 600;">{{c.name}}</span><span style="padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{c.statusBg}}; color: {{c.statusFg}};">{{c.status}}</span></div>
+                    <div class="num" style="font-size: 13px; color: var(--subtle);">{{c.used}} de {{c.limit}} · te quedan {{c.left}}</div>
+                  </div>
+                  <button type="button" onClick="{{c.pick}}" aria-label="Editar límite de {{c.name}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border2); background: var(--s000); color: var(--ink); font: 600 14px var(--sans);">Editar</button>
+                </div>
+                <div style="height: 10px; border-radius: 999px; background: var(--s200); overflow: hidden;"><div style="height: 100%; border-radius: 999px; width: {{c.pct}}; background: {{c.bar}};"></div></div>
+                <div class="num" style="font-size: 12px; color: var(--subtle);">{{c.projection}}</div>
+              </article>
+            </sc-for>
+          </div>
+        </section>
+
+        <section style="display: flex; flex-direction: column; gap: 10px;">
+          <h2 style="margin: 0; padding: 0 8px; font-family: var(--disp); font-size: 18px; font-weight: 700; letter-spacing: -0.02em;">Sin límite</h2>
+          <div style="display: flex; flex-direction: column; border-radius: 24px; background: var(--s000); border: 1px solid var(--border); overflow: hidden;">
+            <sc-for list="{{noLimit}}" as="c" hint-placeholder-count="4">
+              <article style="display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-top: {{c.divider}}; background: {{c.rowBg}};">
+                <dc-import name="CatIcon" cat="{{c.name}}" size="44" hint-size="44px,44px"></dc-import>
+                <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+                  <span style="font-size: 15px; font-weight: 600;">{{c.name}}</span>
+                  <span class="num" style="font-size: 13px; color: var(--subtle);">{{c.used}} este mes</span>
+                </div>
+                <button type="button" onClick="{{c.pick}}" aria-label="Agregar límite a {{c.name}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--tint); color: var(--brand2); font: 600 14px var(--sans);">Agregar límite</button>
+              </article>
+            </sc-for>
+          </div>
+        </section>
+      </main>
+
+      <aside style="flex: 1 1 320px; min-width: 0;">
+        <form style="padding: 24px; border-radius: 28px; background: var(--s000); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <dc-import name="CatIcon" cat="{{sel.name}}" size="44" hint-size="44px,44px"></dc-import>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <div style="font-size: 12px; font-weight: 600; color: var(--subtle);">{{sel.mode}}</div>
+              <h2 style="margin: 0; font-family: var(--disp); font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">{{sel.name}}</h2>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label for="amount" style="font-size: 14px; font-weight: 600;">Límite mensual</label>
+            <div style="display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border2); background: var(--s200);">
+              <span aria-hidden="true" style="font-family: var(--disp); font-size: 20px; font-weight: 800; color: var(--muted);">$</span>
+              <input id="amount" type="text" inputmode="numeric" value="{{sel.input}}" onChange="{{onAmount}}" placeholder="0" class="num" style="flex: 1 1 auto; min-width: 0; border: 0; background: transparent; font-family: var(--disp); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); outline-offset: 4px;">
+            </div>
+            <div class="num" style="font-size: 12px; color: var(--subtle);">Este mes llevás {{sel.used}}. {{sel.hint}}</div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-size: 14px; font-weight: 600;">Sugerencias</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <sc-for list="{{sel.suggestions}}" as="s" hint-placeholder-count="3">
+                <button type="button" onClick="{{s.pick}}" class="num" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--s000); color: var(--ink); font: 600 13px var(--sans);">{{s.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <label style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--s100); font-size: 14px; line-height: 1.4; cursor: pointer;">
+            <input type="checkbox" checked="{{alert}}" onChange="{{toggleAlert}}" style="width: 20px; height: 20px; margin: 0; accent-color: #0A7D48; flex: none;">
+            <span>Avisarme por Telegram cuando llegue al [80] % del límite</span>
+          </label>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" style="flex: 1 1 auto; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--brand); color: #FFFFFF; font: 600 14px var(--sans);">{{sel.save}}</button>
+            <sc-if value="{{sel.hasLimit}}" hint-placeholder-val="{{true}}">
+              <button type="button" style="min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border2); background: var(--s000); color: #A3223F; font: 600 14px var(--sans);">Quitar límite</button>
+            </sc-if>
+          </div>
+        </form>
+      </aside>
+    </div>
+    </sc-if>
+    <sc-if value="{{notReady}}" hint-placeholder-val="{{true}}">
+      <section style="padding: 56px 32px; border-radius: 28px; background: var(--s000); border: 1px dashed var(--border2); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;">
+        <div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 18px; background: var(--tint); color: var(--brand2); display: flex; align-items: center; justify-content: center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></div>
+        <span style="padding: 4px 12px; border-radius: 999px; background: #EEF1EF; color: #3D4B44; font-size: 12px; font-weight: 600;">Próximamente</span>
+        <h2 style="margin: 0; font-family: var(--disp); font-size: 24px; font-weight: 700; letter-spacing: -0.02em;">Un tope para cada categoría</h2>
+        <p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.6; color: var(--muted);">Vas a poder definir cuánto querés gastar por mes en cada categoría y ver cuánto te queda. Mientras tanto, tus gastos siguen en Movimientos y Análisis.</p>
+        <a href="Movimientos.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--border2); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none;">Ver movimientos</a>
+      </section>
+    </sc-if>
+  </div>
+
+  <dc-import name="Footer" hint-size="100%,101px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ready":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1100}}'>
+const CAT = {
+  'Alimentación': ['#FFF1DE', '#8A4B00'], 'Transporte': ['#E2ECFF', '#1D4FB8'], 'Servicios': ['#E6F4F7', '#0E6377'],
+  'Ocio': ['#F1E9FE', '#6233B5'], 'Salud': ['#FDE8EC', '#A3223F'], 'Vivienda': ['#DDF5E8', '#065C34'], 'Otros': ['#EEF1EF', '#3D4B44']
+};
+const USED = { 'Vivienda': 450000, 'Alimentación': 182340, 'Servicios': 61210, 'Transporte': 46800, 'Ocio': 38400, 'Salud': 21950, 'Otros': 12300 };
+const ORDER = ['Ocio', 'Alimentación', 'Transporte', 'Vivienda', 'Servicios', 'Salud', 'Otros'];
+const DAY = 17, DAYS = 30;
+const dots = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const ars = (n) => '$ ' + dots(n);
+const round = (n, step) => Math.ceil(n / step) * step;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { limits: { 'Ocio': 40000, 'Alimentación': 220000, 'Transporte': 80000 }, selected: 'Ocio', draft: null, alert: true };
+  }
+  renderVals() {
+    const { limits, selected, draft, alert } = this.state;
+    const pick = (name) => () => this.setState({ selected: name, draft: null });
+    const row = (name, i) => ({ name, initial: name[0], bg: CAT[name][0], fg: CAT[name][1], used: ars(USED[name]),
+      divider: i === 0 ? '0' : '1px solid #DCE5DF', rowBg: name === selected ? '#F6F8F5' : '#FFFFFF', pick: pick(name) });
+    const named = ORDER.filter((n) => limits[n]);
+    const withLimit = named.map((name, i) => {
+      const lim = limits[name], u = USED[name], p = Math.round(u / lim * 100);
+      const proj = Math.round(u / DAY * DAYS);
+      const level = p >= 90 ? 2 : p >= 75 ? 1 : 0;
+      return { ...row(name, i), limit: ars(lim), left: ars(Math.max(0, lim - u)), pct: Math.min(p, 100) + '%',
+        bar: ['#0A7D48', '#8A4B00', '#A3223F'][level],
+        status: ['Vas bien', 'Atención', 'Casi al tope'][level] + ' · ' + p + ' %',
+        statusBg: ['#DDF5E8', '#FFF1DE', '#FDE8EC'][level], statusFg: ['#065C34', '#8A4B00', '#A3223F'][level],
+        projection: 'A este ritmo cerrás el mes en ' + ars(proj) + (proj > lim ? ', ' + ars(proj - lim) + ' por encima.' : ', dentro del límite.') };
+    });
+    const noLimit = ORDER.filter((n) => !limits[n]).map(row);
+    const totalLim = named.reduce((s, n) => s + limits[n], 0);
+    const totalUsed = named.reduce((s, n) => s + USED[n], 0);
+    const tp = totalLim ? Math.round(totalUsed / totalLim * 100) : 0;
+    const total = { used: ars(totalUsed), limit: ars(totalLim), pct: Math.min(tp, 100) + '%', pctLabel: tp + ' %' };
+
+    const has = !!limits[selected];
+    const current = draft !== null ? draft : (has ? String(limits[selected]) : '');
+    const proj = Math.round(USED[selected] / DAY * DAYS);
+    const setDraft = (v) => this.setState({ draft: v });
+    const sel = { name: selected, initial: selected[0], bg: CAT[selected][0], fg: CAT[selected][1], hasLimit: has,
+      mode: has ? 'Editar límite' : 'Nuevo límite', save: has ? 'Guardar cambios' : 'Crear límite',
+      input: current ? dots(Number(current)) : '', used: ars(USED[selected]),
+      hint: 'A este ritmo cerrás en ' + ars(proj) + '.',
+      suggestions: [round(USED[selected], 5000), round(proj, 5000), round(proj * 1.1, 10000)]
+        .filter((v, i, a) => a.indexOf(v) === i)
+        .map((v) => ({ label: ars(v), pick: () => setDraft(String(v)) })) };
+    // Limits do not exist in the backend yet: "ready" shows the full design, off by default.
+    return { ready: !!this.props.ready, notReady: !this.props.ready, total, withLimit, noLimit, sel, alert,
+      onAmount: (e) => setDraft(e.target.value.replace(/\D/g, '').slice(0, 9)),
+      toggleAlert: () => this.setState({ alert: !alert }) };
+  }
+}
+</script>
+</body>
+</html>
