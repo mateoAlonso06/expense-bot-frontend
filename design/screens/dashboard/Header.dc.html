@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Header del panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="width: 100%; background: #FFFFFF; border-bottom: 1px solid #DCE5DF; font-family: Inter, system-ui, sans-serif; color: #0F1A14;">
+  <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;">
+    <a href="/Movimientos.dc.html" style="font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #0F1A14; text-decoration: none;">resi<span style="color: #0A7D48;">AI</span></a>
+    <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto;">
+      <sc-for list="{{items}}" as="n" hint-placeholder-count="4">
+        <a href="{{n.href}}" aria-current="{{n.current}}" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; background: {{n.bg}}; color: {{n.fg}};">{{n.label}}</a>
+      </sc-for>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <sc-if value="{{sample}}" hint-placeholder-val="{{true}}">
+        <span style="padding: 6px 12px; border-radius: 999px; background: #EEF1EF; color: #3D4B44; font-size: 12px; font-weight: 600;">Datos de ejemplo</span>
+      </sc-if>
+      <a href="/Ajustes.dc.html" aria-label="Tu cuenta" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 999px; border: 1px solid #DCE5DF; background: #DDF5E8; color: #065C34; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></a>
+    </div>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["movimientos","analisis","limites","ajustes"],"default":"movimientos"},"sample":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":77}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'movimientos';
+    const items = [
+      ['movimientos', 'Movimientos', '/Movimientos.dc.html'], ['analisis', 'Análisis', '/Analisis.dc.html'],
+      ['limites', 'Límites', '/Limites.dc.html'], ['ajustes', 'Ajustes', '/Ajustes.dc.html']
+    ].map(([id, label, href]) => {
+      const on = id === active;
+      return { label, href, current: on ? 'page' : undefined, bg: on ? '#DDF5E8' : 'transparent', fg: on ? '#065C34' : '#3D4B44' };
+    });
+    return { items, sample: this.props.sample ?? true };
+  }
+}
+</script>
+</body>
+</html>

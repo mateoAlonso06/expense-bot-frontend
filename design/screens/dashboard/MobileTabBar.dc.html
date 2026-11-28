@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Tab bar mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Principal" style="width: 100%; box-sizing: border-box; padding: 8px 8px 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #DCE5DF; font-family: Inter, system-ui, sans-serif;">
+  <sc-for list="{{items}}" as="n" hint-placeholder-count="4">
+    <a href="{{n.href}}" aria-current="{{n.current}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; font-size: 12px; font-weight: 600; color: {{n.fg}};">
+      <span style="width: 56px; height: 30px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{n.bg}};">
+        <sc-if value="{{n.isMov}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg></sc-if>
+        <sc-if value="{{n.isAna}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"></path><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"></path></svg></sc-if>
+        <sc-if value="{{n.isLim}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></sc-if>
+        <sc-if value="{{n.isSet}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></sc-if>
+      </span>
+      {{n.label}}
+    </a>
+  </sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["movimientos","analisis","limites","ajustes"],"default":"movimientos"},"$preview":{"width":390,"height":73}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'movimientos';
+    const items = [
+      ['movimientos', 'Movimientos', '/MovimientosMobile.dc.html'], ['analisis', 'Análisis', '/AnalisisMobile.dc.html'],
+      ['limites', 'Límites', '/LimitesMobile.dc.html'], ['ajustes', 'Ajustes', '/AjustesMobile.dc.html']
+    ].map(([id, label, href]) => {
+      const on = id === active;
+      return { label, href, current: on ? 'page' : undefined, bg: on ? '#DDF5E8' : 'transparent', fg: on ? '#065C34' : '#4A5A52',
+        isMov: id === 'movimientos', isAna: id === 'analisis', isLim: id === 'limites', isSet: id === 'ajustes' };
+    });
+    return { items };
+  }
+}
+</script>
+</body>
+</html>

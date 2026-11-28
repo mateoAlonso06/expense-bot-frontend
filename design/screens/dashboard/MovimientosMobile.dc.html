@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Movimientos mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{--s100:#F6F8F5;--s000:#FFFFFF;--s200:#EDF2EE;--inv:#0F1A14;--ink:#0F1A14;--muted:#3D4B44;--subtle:#4A5A52;--inkinv:#FFFFFF;--inkinvm:#C9D6CE;--border:#DCE5DF;--border2:#B7C4BC;--brand:#0A7D48;--brand2:#065C34;--tint:#DDF5E8;--mint:#7CF0B4;--disp:"Plus Jakarta Sans",Inter,system-ui,sans-serif;--sans:Inter,system-ui,sans-serif}
+a{color:#0A7D48}a:hover{color:#065C34}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden; background: var(--s100); color: var(--ink); font-family: var(--sans);">
+  <dc-import name="MobileHeader" hint-size="100%,64px"></dc-import>
+
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px;">
+    <section aria-label="Resumen del mes" style="flex: none; padding: 20px; border-radius: 24px; background: var(--inv); color: var(--inkinv); display: flex; flex-direction: column; gap: 10px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--mint);">NOVIEMBRE</div>
+      <div class="num" style="font-family: var(--disp); font-size: 36px; font-weight: 800; letter-spacing: -0.02em; line-height: 1;">$ 813.000</div>
+      <div style="font-size: 13px; color: var(--inkinvm);">47 gastos · $ 47.824 por día</div>
+      <div aria-hidden="true" style="display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 2px; margin-top: 4px;">
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="7"><div style="height: 100%; width: {{c.pct}}; background: {{c.color}};"></div></sc-for>
+      </div>
+    </section>
+
+    <form style="flex: none; display: flex; gap: 8px; align-items: center;">
+      <label for="quick-m" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Anotá un gasto</label>
+      <input id="quick-m" type="text" placeholder="Anotá un gasto" style="flex: 1 1 auto; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--s000); font: 400 15px var(--sans); color: var(--ink);">
+      <button type="submit" aria-label="Anotar" style="width: 48px; height: 48px; flex: none; border-radius: 999px; border: 0; background: var(--brand); color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"></path><path d="m21 3-7 18-4-7-7-4z"></path></svg></button>
+    </form>
+
+    <sc-for list="{{days}}" as="d" hint-placeholder-count="4">
+      <section style="flex: none; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px;">
+          <h2 style="margin: 0; font-family: var(--disp); font-size: 16px; font-weight: 700; letter-spacing: -0.02em;">{{d.label}}</h2>
+          <span class="num" style="font-size: 13px; font-weight: 600; color: var(--muted);">{{d.total}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; border-radius: 20px; background: var(--s000); border: 1px solid var(--border); overflow: hidden;">
+          <sc-for list="{{d.items}}" as="e" hint-placeholder-count="2">
+            <article style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: {{e.divider}};">
+              <dc-import name="CatIcon" cat="{{e.cat}}" size="40" hint-size="40px,40px"></dc-import>
+              <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
+                <span style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{e.desc}}</span>
+                <div style="display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: var(--subtle);">
+                  <span style="flex: none; font-weight: 600; color: {{e.fg}};">{{e.cat}}</span>
+                  <span aria-hidden="true">·</span>
+                  <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">“{{e.said}}”</span>
+                </div>
+              </div>
+              <div class="num" style="flex: none; font-family: var(--disp); font-size: 17px; font-weight: 800; letter-spacing: -0.02em;">{{e.amount}}</div>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+  </div>
+
+  <dc-import name="MobileTabBar" active="movimientos" hint-size="100%,73px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const CAT = {
+  'Alimentación': ['#FFF1DE', '#8A4B00'], 'Transporte': ['#E2ECFF', '#1D4FB8'], 'Servicios': ['#E6F4F7', '#0E6377'],
+  'Ocio': ['#F1E9FE', '#6233B5'], 'Salud': ['#FDE8EC', '#A3223F'], 'Vivienda': ['#DDF5E8', '#065C34'], 'Otros': ['#EEF1EF', '#3D4B44']
+};
+const DARK = { 'Vivienda': '#7CF0B4', 'Alimentación': '#F5C27A', 'Servicios': '#8ED3E2', 'Transporte': '#9DBAFA', 'Ocio': '#C9B2F7', 'Salud': '#F4A3B4', 'Otros': '#C2CEC7' };
+const ars = (n) => '$ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+// Fields match what the backend stores: original message, description, category, date (no time), amount.
+const item = (said, desc, cat, v) => ({ said, desc, cat, amount: ars(v), bg: CAT[cat][0], fg: CAT[cat][1] });
+const withDividers = (items) => items.map((e, i) => ({ ...e, divider: i === 0 ? '0' : '1px solid #DCE5DF' }));
+class Component extends DCLogic {
+  renderVals() {
+    const days = [
+      { label: 'Hoy', total: ars(27090), items: [item('coto 23890', 'Supermercado Coto', 'Alimentación', 23890), item('uber al centro 3200', 'Uber al centro', 'Transporte', 3200)] },
+      { label: 'Ayer', total: ars(16449), items: [item('farmacia 8450 ibuprofeno', 'Farmacia', 'Salud', 8450), item('netflix 7999', 'Netflix', 'Ocio', 7999)] },
+      { label: 'Domingo 15 nov', total: ars(6300), items: [item('verdu 6300', 'Verdulería', 'Alimentación', 6300)] },
+      { label: 'Sábado 14 nov', total: ars(18720), items: [item('pagué la luz 18720', 'Luz Edenor', 'Servicios', 18720)] }
+    ].map((d) => ({ ...d, items: withDividers(d.items) }));
+    const totals = [['Vivienda', 450000], ['Alimentación', 182340], ['Servicios', 61210], ['Transporte', 46800], ['Ocio', 38400], ['Salud', 21950], ['Otros', 12300]];
+    const cats = totals.map(([name, v]) => ({ pct: (v / 813000 * 100).toFixed(1) + '%', color: DARK[name] }));
+    return { days, cats };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Análisis</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{--s100:#F6F8F5;--s000:#FFFFFF;--s200:#EDF2EE;--inv:#0F1A14;--ink:#0F1A14;--muted:#3D4B44;--subtle:#4A5A52;--inkinv:#FFFFFF;--inkinvm:#C9D6CE;--border:#DCE5DF;--border2:#B7C4BC;--brand:#0A7D48;--brand2:#065C34;--tint:#DDF5E8;--mint:#7CF0B4;--disp:"Plus Jakarta Sans",Inter,system-ui,sans-serif;--sans:Inter,system-ui,sans-serif}
+a{color:#0A7D48}a:hover{color:#065C34}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="min-height: 1460px; background: var(--s100); color: var(--ink); font-family: var(--sans); display: flex; flex-direction: column;">
+  <dc-import name="Header" active="analisis" hint-size="100%,77px"></dc-import>
+
+  <div style="flex: 1 0 auto; width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 56px; display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: var(--brand);">ANÁLISIS</div>
+        <h1 style="margin: 0; font-family: var(--disp); font-size: 30px; font-weight: 800; letter-spacing: -0.02em;">En qué se va tu plata</h1>
+      </div>
+      <div role="group" aria-label="Mes" style="display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--s000); border: 1px solid var(--border);">
+        <button type="button" aria-label="Mes anterior" style="width: 40px; height: 40px; border-radius: 999px; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>
+        <span style="min-width: 140px; text-align: center; font-size: 14px; font-weight: 600;">Noviembre 2026</span>
+        <button type="button" aria-label="Mes siguiente" disabled style="width: 40px; height: 40px; border-radius: 999px; border: 0; background: transparent; color: var(--border2); display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></button>
+      </div>
+    </div>
+
+    <section aria-label="Resumen" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+      <div style="padding: 24px; border-radius: 24px; background: var(--inv); color: var(--inkinv); display: flex; flex-direction: column; gap: 8px;">
+        <div style="font-size: 14px; font-weight: 600; color: var(--inkinvm);">Gastado hasta hoy</div>
+        <div class="num" style="font-family: var(--disp); font-size: 36px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;">$ 813.000</div>
+        <div style="font-size: 12px; font-weight: 600; color: var(--mint);">47 gastos · día 17 de 30</div>
+      </div>
+      <div style="padding: 24px; border-radius: 24px; background: var(--s000); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
+        <div style="font-size: 14px; font-weight: 600; color: var(--subtle);">Proyección de cierre</div>
+        <div class="num" style="font-family: var(--disp); font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;">$ 1.090.588</div>
+        <div style="font-size: 12px; color: var(--subtle);">El alquiler se cuenta una sola vez.</div>
+      </div>
+      <div style="padding: 24px; border-radius: 24px; background: var(--s000); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
+        <div style="font-size: 14px; font-weight: 600; color: var(--subtle);">Promedio diario sin Vivienda</div>
+        <div class="num" style="font-family: var(--disp); font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;">$ 21.353</div>
+        <div style="font-size: 12px; color: var(--subtle);">Lo que gastás en el día a día.</div>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch;">
+      <section style="flex: 999 1 560px; min-width: 0; padding: 28px; border-radius: 24px; background: var(--s000); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+          <h2 style="margin: 0; font-family: var(--disp); font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Gasto por día</h2>
+          <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; color: var(--muted); cursor: pointer;">
+            <input type="checkbox" checked="{{withHousing}}" onChange="{{toggleHousing}}" style="width: 20px; height: 20px; margin: 0; accent-color: #0A7D48;">
+            Incluir Vivienda
+          </label>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 10px; font-size: 12px; color: var(--subtle);"><span>Máximo:</span><span class="num" style="font-weight: 600; color: var(--ink);">{{maxLabel}}</span><span>el {{maxDay}}</span></div>
+        <div role="img" aria-label="{{chartLabel}}" style="display: flex; align-items: flex-end; gap: 4px; height: 200px; padding-bottom: 4px; border-bottom: 1px solid var(--border);">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="30">
+            <div title="{{b.title}}" style="flex: 1 1 0; min-width: 0; border-radius: 6px 6px 2px 2px; height: {{b.h}}; background: {{b.color}}; border: {{b.border}}; box-sizing: border-box;"></div>
+          </sc-for>
+        </div>
+        <div aria-hidden="true" style="display: flex; gap: 4px; margin-top: -10px;">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="30">
+            <div class="num" style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 11px; font-weight: {{b.weight}}; color: {{b.labelColor}};">{{b.label}}</div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; color: var(--subtle);">
+          <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #0F1A14;"></span>Hoy</span>
+          <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #0A7D48;"></span>Días anteriores</span>
+          <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 3px; border: 1px dashed #B7C4BC;"></span>Lo que falta del mes</span>
+        </div>
+      </section>
+
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 14px;">
+      <h2 style="margin: 0; padding: 0 8px; font-family: var(--disp); font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Por categoría</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="7">
+          <a href="#" style="padding: 20px; border-radius: 24px; background: var(--s000); border: 1px solid var(--border); color: var(--ink); text-decoration: none; display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <dc-import name="CatIcon" cat="{{c.name}}" size="40" hint-size="40px,40px"></dc-import>
+              <div style="flex: 1 1 auto; font-size: 15px; font-weight: 600;">{{c.name}}</div>
+              <div class="num" style="font-size: 12px; font-weight: 600; color: var(--subtle);">{{c.share}}</div>
+            </div>
+            <div class="num" style="font-family: var(--disp); font-size: 26px; font-weight: 800; letter-spacing: -0.02em;">{{c.amount}}</div>
+            <div style="height: 6px; border-radius: 999px; background: var(--s200); overflow: hidden;"><div style="height: 100%; border-radius: 999px; width: {{c.share}}; background: {{c.fg}};"></div></div>
+            <div style="font-size: 12px; color: var(--subtle);">{{c.count}} · promedio {{c.avg}}</div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="padding: 28px; border-radius: 24px; background: var(--s000); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 18px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;">
+        <h2 style="margin: 0; font-family: var(--disp); font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Últimos 6 meses</h2>
+        <span style="font-size: 12px; color: var(--subtle);">Noviembre muestra lo gastado hasta hoy y la proyección.</span>
+      </div>
+      <div role="img" aria-label="Gasto mensual de junio a noviembre de 2026" style="display: flex; align-items: flex-end; gap: 20px; height: 220px;">
+        <sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+          <div style="flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 8px;">
+            <div class="num" style="text-align: center; font-size: 12px; font-weight: 600; color: var(--muted);">{{m.label}}</div>
+            <div style="position: relative; height: {{m.projH}}; border-radius: 10px; border: {{m.projBorder}}; box-sizing: border-box; display: flex; align-items: flex-end;">
+              <div style="width: 100%; height: {{m.fill}}; border-radius: 10px; background: {{m.color}};"></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 20px;">
+        <sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+          <div style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 13px; font-weight: {{m.weight}}; color: {{m.nameColor}};">{{m.name}}</div>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+
+  <dc-import name="Footer" hint-size="100%,101px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1460}}'>
+const CAT = {
+  'Alimentación': ['#FFF1DE', '#8A4B00'], 'Transporte': ['#E2ECFF', '#1D4FB8'], 'Servicios': ['#E6F4F7', '#0E6377'],
+  'Ocio': ['#F1E9FE', '#6233B5'], 'Salud': ['#FDE8EC', '#A3223F'], 'Vivienda': ['#DDF5E8', '#065C34'], 'Otros': ['#EEF1EF', '#3D4B44']
+};
+const ars = (n) => '$ ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+// Sample data. Day 10 includes the $ 450.000 rent; days 14-17 match the Movimientos feed.
+const DAILY = [31200, 18450, 42300, 15800, 24600, 38100, 9400, 27900, 21750, 458400, 16800, 19900, 19841, 18720, 6300, 16449, 27090];
+const RENT_DAY = 10, RENT = 450000, TODAY = 17, DAYS = 30;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { withHousing: false };
+  }
+  renderVals() {
+    const { withHousing } = this.state;
+    const values = DAILY.map((v, i) => (!withHousing && i + 1 === RENT_DAY ? v - RENT : v));
+    const max = Math.max(...values);
+    const maxIdx = values.indexOf(max);
+    const bars = Array.from({ length: DAYS }, (_, i) => {
+      const day = i + 1, past = day <= TODAY, v = past ? values[i] : 0;
+      const isToday = day === TODAY;
+      return { h: past ? Math.max(4, Math.round(v / max * 180)) + 'px' : '40px',
+        color: !past ? 'transparent' : isToday ? '#0F1A14' : '#0A7D48',
+        border: past ? '0' : '1px dashed #B7C4BC',
+        title: past ? day + ' nov: ' + ars(v) : day + ' nov',
+        label: [1, 5, 10, 15, 20, 25, 30].includes(day) || isToday ? String(day) : '',
+        weight: isToday ? '700' : '500', labelColor: isToday ? '#0F1A14' : '#4A5A52' };
+    });
+    const origins = [['Mensaje', 24, 'texto'], ['Foto del ticket', 13, 'foto'], ['Audio', 10, 'audio']].map(([name, n, k]) => ({
+      name, count: n + ' gastos', pct: Math.round(n / 47 * 100) + '%', isText: k === 'texto', isPhoto: k === 'foto', isAudio: k === 'audio' }));
+    const cats = [['Vivienda', 450000, 1], ['Alimentación', 182340, 19], ['Servicios', 61210, 4], ['Transporte', 46800, 11], ['Ocio', 38400, 5], ['Salud', 21950, 3], ['Otros', 12300, 4]]
+      .map(([name, v, n]) => ({ name, initial: name[0], amount: ars(v), bg: CAT[name][0], fg: CAT[name][1],
+        share: Math.max(1, Math.round(v / 813000 * 100)) + '%', count: n + (n === 1 ? ' gasto' : ' gastos'), avg: ars(v / n) }));
+    const hist = [['Jun', 1012300], ['Jul', 1096900], ['Ago', 1054200], ['Sep', 1081600], ['Oct', 1127400], ['Nov', 813000, 1090588]];
+    const top = 1200000;
+    const months = hist.map(([name, v, proj]) => {
+      const current = !!proj, outer = current ? proj : v;
+      return { name, label: current ? ars(v) + ' de ' + ars(proj) : ars(v),
+        projH: Math.round(outer / top * 180) + 'px', fill: Math.round(v / outer * 100) + '%',
+        projBorder: current ? '1px dashed #0A7D48' : '0', color: current ? '#0A7D48' : '#B7C4BC',
+        weight: current ? '700' : '500', nameColor: current ? '#0F1A14' : '#4A5A52' };
+    });
+    return { bars, origins, cats, months, withHousing,
+      maxLabel: ars(max), maxDay: (maxIdx + 1) + ' de noviembre',
+      chartLabel: 'Gasto diario de noviembre' + (withHousing ? ', con Vivienda' : ', sin Vivienda') + '. Máximo ' + ars(max) + ' el ' + (maxIdx + 1) + '.',
+      toggleHousing: () => this.setState({ withHousing: !withHousing }) };
+  }
+}
+</script>
+</body>
+</html>
