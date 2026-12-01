@@ -14,3 +14,6 @@ coverage/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Local skill registry, generated per machine
+.atl/
