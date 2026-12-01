@@ -7,7 +7,9 @@ Frontend monorepo for resiAI (Expense Bot). See `README.md` for commands. The ba
 - User-facing copy is Spanish (Argentina, voseo). Code, comments, docs and commits are in English.
 - Money is ARS, formatted `$ 23.890,00`. Always use `formatARS` from `@expense-bot/ui`; never format by hand.
 - No emoji in UI. Mock data is labelled "Datos de ejemplo". Never invent metrics.
-- Use tokens, never raw hex, arbitrary values (`bg-[#...]`, `p-[13px]`) or Tailwind defaults. `theme.css` resets Tailwind's palette, fonts, sizes, radii and shadows, so only design-system utilities exist.
+- Use tokens, never raw hex (`bg-[#...]`) or Tailwind defaults. `theme.css` resets Tailwind's palette, fonts, sizes, radii and shadows, so only design-system utilities exist. Arbitrary values only when the design has no token (e.g. the phone frame radius), with a comment saying so.
+- `cn` only joins classes; it does not resolve conflicts. Never pass two classes for the same property (`text-label text-[13px]`, `bg-x bg-y`): pick one, or add a prop/variant to the component.
+- Every animation goes behind `motion-safe:` so `prefers-reduced-motion` stops it.
 
 ## Stack
 
