@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { buttonClasses, cn } from "@expense-bot/ui";
 import { ChatDemo } from "./ChatDemo";
 import { HeroBackdrop } from "./HeroBackdrop";
@@ -46,9 +47,9 @@ export function HeroSection() {
                 </a>
               ))}
             </div>
-            <a href="#empezar" className={cn(buttonClasses({ variant: "dark" }), "no-underline")}>
+            <Link href="/dashboard" className={cn(buttonClasses({ variant: "dark" }), "no-underline")}>
               Empezar gratis
-            </a>
+            </Link>
           </nav>
         </Container>
       </header>

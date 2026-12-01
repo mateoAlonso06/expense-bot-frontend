@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn } from "@expense-bot/ui";
 import { Container, sectionTitleClasses } from "./layout";
 
@@ -26,9 +27,10 @@ export function CtaSection() {
             Creá tu cuenta, vinculá Telegram y mandá tu primer mensaje. Menos de un minuto.
           </p>
           <div className="relative mt-3 flex flex-wrap justify-center gap-3">
-            <a href="#top" className={cn(onBrandPill, "bg-surface-000 text-ink hover:bg-surface-200")}>
+            {/* Protected route: without a session it starts the login. */}
+            <Link href="/dashboard" className={cn(onBrandPill, "bg-surface-000 text-ink hover:bg-surface-200")}>
               Crear cuenta
-            </a>
+            </Link>
             {/* 1.5px border from the design; no token. */}
             <a href="#top" className={cn(onBrandPill, "border-[1.5px] border-on-brand/60 text-on-brand hover:bg-on-brand/10")}>
               Abrir en Telegram

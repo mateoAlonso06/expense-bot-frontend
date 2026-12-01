@@ -21,7 +21,7 @@ packages/
 | Command | What it does |
 |---|---|
 | `pnpm install` | Install all workspaces |
-| `pnpm dev` | Next.js dev server (http://localhost:3000) |
+| `pnpm dev` | Next.js dev server (http://localhost:5173) |
 | `pnpm dev:theme` | Vite dev server for the Keycloak theme |
 | `pnpm storybook:theme` | Storybook for Keycloak pages |
 | `pnpm build:theme` | Build the Keycloak theme JARs into `apps/keycloak-theme/dist_keycloak` |
