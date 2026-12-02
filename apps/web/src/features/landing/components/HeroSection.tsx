@@ -1,8 +1,9 @@
-import { buttonClasses, cn } from "@expense-bot/ui";
+import Link from "next/link";
+import { Wordmark, buttonClasses, cn } from "@expense-bot/ui";
 import { ChatDemo } from "./ChatDemo";
 import { HeroBackdrop } from "./HeroBackdrop";
 import { CheckIcon, SendIcon } from "./Icons";
-import { Container, Wordmark } from "./layout";
+import { Container } from "./layout";
 
 const NAV_LINKS = [
   { href: "#como", label: "Cómo funciona" },
@@ -46,9 +47,9 @@ export function HeroSection() {
                 </a>
               ))}
             </div>
-            <a href="#empezar" className={cn(buttonClasses({ variant: "dark" }), "no-underline")}>
+            <Link href="/dashboard" className={cn(buttonClasses({ variant: "dark" }), "no-underline")}>
               Empezar gratis
-            </a>
+            </Link>
           </nav>
         </Container>
       </header>

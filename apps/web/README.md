@@ -18,7 +18,7 @@ Login, registration and verification emails are NOT rendered here: they live in
 
 ## Scripts
 
-- `pnpm dev` — dev server on http://localhost:3000
+- `pnpm dev` — dev server on http://localhost:5173
 - `pnpm build` — production build
 - `pnpm lint` / `pnpm typecheck`
 
