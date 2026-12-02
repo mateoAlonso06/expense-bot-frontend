@@ -1,4 +1,5 @@
-import { Container, Wordmark } from "./layout";
+import { Wordmark } from "@expense-bot/ui";
+import { Container } from "./layout";
 
 export function SiteFooter() {
   return (

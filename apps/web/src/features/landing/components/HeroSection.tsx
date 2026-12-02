@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { buttonClasses, cn } from "@expense-bot/ui";
+import { Wordmark, buttonClasses, cn } from "@expense-bot/ui";
 import { ChatDemo } from "./ChatDemo";
 import { HeroBackdrop } from "./HeroBackdrop";
 import { CheckIcon, SendIcon } from "./Icons";
-import { Container, Wordmark } from "./layout";
+import { Container } from "./layout";
 
 const NAV_LINKS = [
   { href: "#como", label: "Cómo funciona" },
