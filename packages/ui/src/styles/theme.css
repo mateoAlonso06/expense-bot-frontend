@@ -134,8 +134,77 @@
   --shadow-bubble: 0 1px 2px rgb(15 26 20 / 0.06);
   --shadow-device: 0 40px 80px -30px rgb(15 26 20 / 0.45);
 
-  /* ---------- Motion ---------- */
+  /*
+   * ---------- Motion ----------
+   * Always apply with `motion-safe:` so prefers-reduced-motion stops them.
+   */
   --animate-typing-dot: typing-dot 1s infinite; /* resiAI "working" bubble dots */
+  --animate-pop-in: pop-in 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both; /* new chat message */
+  --animate-wave: wave 0.9s ease-in-out infinite; /* audio waveform bar, stagger with animation-delay */
+  --animate-scan: scan 1s ease-in-out infinite alternate; /* scan line over a receipt */
+  --animate-float-a: float-a 9s ease-in-out infinite; /* hero banknote, top right */
+  --animate-float-b: float-b 11s ease-in-out infinite; /* hero banknote, bottom left */
+  --animate-float-c: float-c 7s ease-in-out infinite; /* hero hummingbird */
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes wave {
+    0%,
+    100% {
+      transform: scaleY(0.45);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes scan {
+    from {
+      top: 8%;
+    }
+    to {
+      top: 88%;
+    }
+  }
+
+  @keyframes float-a {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-11deg);
+    }
+    50% {
+      transform: translateY(-14px) rotate(-10deg);
+    }
+  }
+
+  @keyframes float-b {
+    0%,
+    100% {
+      transform: translateY(0) rotate(7deg);
+    }
+    50% {
+      transform: translateY(12px) rotate(8deg);
+    }
+  }
+
+  @keyframes float-c {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(8px, -10px);
+    }
+  }
 
   @keyframes typing-dot {
     0%,

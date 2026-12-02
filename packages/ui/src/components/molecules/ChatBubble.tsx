@@ -3,9 +3,13 @@ import { cn } from "../../lib/cn";
 
 export type ChatBubbleFrom = "user" | "bot";
 
+export type ChatBubblePadding = "text" | "audio" | "photo";
+
 export interface ChatBubbleProps extends HTMLAttributes<HTMLDivElement> {
   /** `user` sits on the right in mint, `bot` (resiAI) on the left in white. */
   from: ChatBubbleFrom;
+  /** Inner spacing for the content: `text` (default), `audio` is narrower at the sides, `photo` frames an image. */
+  padding?: ChatBubblePadding;
 }
 
 // Bubbles have one tighter corner on the speaker's side. There is no 4px radius token.
@@ -14,14 +18,20 @@ const fromClasses: Record<ChatBubbleFrom, string> = {
   bot: "self-start max-w-[86%] rounded-md rounded-bl-[0.25rem] bg-surface-000 shadow-bubble",
 };
 
+const paddingClasses: Record<ChatBubblePadding, string> = {
+  text: "px-3.5 py-2.5",
+  audio: "px-3 py-2.5",
+  photo: "p-1.5",
+};
+
 /**
  * One chat message. Stack bubbles in a flex column with `gap-3` on a
  * `bg-surface-200` wall. A recorded expense reply is an ExpenseCard instead.
  */
-export function ChatBubble({ from, className, ...props }: ChatBubbleProps) {
+export function ChatBubble({ from, padding = "text", className, ...props }: ChatBubbleProps) {
   return (
     <div
-      className={cn("px-3.5 py-2.5 text-chat text-ink", fromClasses[from], className)}
+      className={cn(paddingClasses[padding], "text-chat text-ink", fromClasses[from], className)}
       {...props}
     />
   );
