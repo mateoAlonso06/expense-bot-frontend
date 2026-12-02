@@ -1,9 +1,13 @@
 import { apiGet } from "@/lib/api/client";
 import type { ExpenseDay, ExpensePage, MonthlySummary } from "./types";
 
+/** Expenses per request. The API accepts 1-100. */
+export const PAGE_SIZE = 20;
+
 export function fetchExpenses(before: string | null, signal?: AbortSignal) {
-  const query = before ? `?before=${encodeURIComponent(before)}` : "";
-  return apiGet<ExpensePage>(`/api/expenses${query}`, signal);
+  const query = new URLSearchParams({ limit: String(PAGE_SIZE) });
+  if (before) query.set("before", before);
+  return apiGet<ExpensePage>(`/api/expenses?${query}`, signal);
 }
 
 export function fetchMonthlySummary(signal?: AbortSignal) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@expense-bot/ui";
+import { useEffect, useRef, useState } from "react";
 import { DaySection } from "./components/DaySection";
 import { LimitsTeaser } from "./components/LimitsTeaser";
 import { MonthSummary } from "./components/MonthSummary";
@@ -8,8 +9,25 @@ import { useExpenses, useMonthlySummary } from "./useExpenses";
 
 /** Expenses by day next to the month summary, from design/screens/dashboard/Movimientos.dc.html. */
 export function MovimientosView() {
-  const { days, status, retry, hasMore, more, loadMore } = useExpenses();
+  const { days, status, retry, hasMore, more, loadMore, canShowLess, showLess } = useExpenses();
   const { summary, failed: summaryFailed } = useMonthlySummary();
+  const loadMoreButton = useRef<HTMLButtonElement>(null);
+  const [collapsed, setCollapsed] = useState(0);
+
+  // After "Mostrar menos" the list gets shorter under the reader. Take them to where it now
+  // ends: "Ver más" sits right after page 1, and keeps keyboard focus from being lost.
+  useEffect(() => {
+    const button = loadMoreButton.current;
+    if (!collapsed || !button) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    button.focus({ preventScroll: true });
+    button.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+  }, [collapsed]);
+
+  function handleShowLess() {
+    showLess();
+    setCollapsed((n) => n + 1);
+  }
 
   return (
     <div className="mx-auto flex w-full max-w-300 flex-col gap-4 p-4 min-[820px]:flex-row min-[820px]:items-start min-[820px]:gap-7 min-[820px]:px-6 min-[820px]:pt-8 min-[820px]:pb-14">
@@ -54,8 +72,21 @@ export function MovimientosView() {
                 No pudimos cargar más gastos. Probá de nuevo.
               </p>
             )}
-            <Button variant="secondary" onClick={loadMore} disabled={more === "loading"}>
+            <Button
+              ref={loadMoreButton}
+              variant="secondary"
+              onClick={loadMore}
+              disabled={more === "loading"}
+            >
               {more === "loading" ? "Cargando…" : "Ver más"}
+            </Button>
+          </div>
+        )}
+
+        {status === "ready" && canShowLess && (
+          <div className="flex justify-center">
+            <Button variant="secondary" onClick={handleShowLess} disabled={more === "loading"}>
+              Mostrar menos
             </Button>
           </div>
         )}

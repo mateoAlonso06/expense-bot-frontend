@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { cn } from "../../lib/cn";
 
 export type ButtonVariant = "primary" | "dark" | "secondary";
@@ -38,7 +38,8 @@ export function buttonClasses({ variant = "primary", size = "md" }: ButtonStyleO
   );
 }
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, ButtonStyleOptions {}
+/** Takes `ref` like any prop (React 19). */
+export interface ButtonProps extends ComponentPropsWithRef<"button">, ButtonStyleOptions {}
 
 /** Pill-shaped action. For navigation, apply `buttonClasses()` to a link instead. */
 export function Button({ variant, size, className, type = "button", ...props }: ButtonProps) {
