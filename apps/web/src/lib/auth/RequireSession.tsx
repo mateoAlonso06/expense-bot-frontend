@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Button, buttonClasses, cn } from "@expense-bot/ui";
-import { ensureSession, signOut } from "./session";
+import { ensureSession } from "./session";
 
 type Status = "checking" | "ready" | "failed";
 
@@ -13,7 +13,6 @@ type Status = "checking" | "ready" | "failed";
  */
 export function RequireSession({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Status>("checking");
-  const [signOutFailed, setSignOutFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -49,19 +48,5 @@ export function RequireSession({ children }: { children: ReactNode }) {
     );
   }
 
-  return (
-    <>
-      <header className="flex items-center justify-end gap-4 px-8 pt-4">
-        {signOutFailed && (
-          <p role="alert" className="m-0 text-label text-ink-muted">
-            No pudimos cerrar tu sesión. Probá de nuevo.
-          </p>
-        )}
-        <Button variant="secondary" onClick={() => signOut().catch(() => setSignOutFailed(true))}>
-          Cerrar sesión
-        </Button>
-      </header>
-      {children}
-    </>
-  );
+  return children;
 }

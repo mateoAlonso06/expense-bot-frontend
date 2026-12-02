@@ -27,10 +27,31 @@ function initialize() {
 export async function ensureSession(): Promise<boolean> {
   if (await initialize()) return true;
 
+  await redirectToLogin(keycloak!);
+  return false;
+}
+
+async function redirectToLogin(client: Keycloak) {
   const redirectUri = window.location.origin + window.location.pathname + window.location.search;
   // replace, so "back" from the login goes to the previous page instead of looping through here.
-  window.location.replace(await keycloak!.createLoginUrl({ redirectUri }));
-  return false;
+  window.location.replace(await client.createLoginUrl({ redirectUri }));
+}
+
+/**
+ * The access token for an API call, refreshed when it is about to expire. Rejects when there
+ * is no session; if Keycloak ended it, the user is sent to the login first.
+ */
+export async function getAccessToken(): Promise<string> {
+  if (!keycloak?.authenticated) throw new Error("No session");
+  try {
+    await keycloak.updateToken(30);
+  } catch (error) {
+    // keycloak-js drops the tokens only when Keycloak rejected the refresh, not on a network error.
+    if (!keycloak.authenticated) await redirectToLogin(keycloak);
+    throw error;
+  }
+  if (!keycloak.token) throw new Error("No session");
+  return keycloak.token;
 }
 
 /** Ends the Keycloak session too, then returns to the landing. */
