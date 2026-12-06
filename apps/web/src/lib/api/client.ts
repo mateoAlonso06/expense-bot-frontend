@@ -12,9 +12,19 @@ export class ApiError extends Error {
 }
 
 /** GET with the user's access token. `path` starts with "/api/". */
-export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
+export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
+  return request<T>("GET", path, signal);
+}
+
+/** POST without a body, with the user's access token. `path` starts with "/api/". */
+export function apiPost<T>(path: string, signal?: AbortSignal): Promise<T> {
+  return request<T>("POST", path, signal);
+}
+
+async function request<T>(method: "GET" | "POST", path: string, signal?: AbortSignal): Promise<T> {
   const token = await getAccessToken();
   const response = await fetch(`${API_URL}${path}`, {
+    method,
     headers: { Authorization: `Bearer ${token}` },
     signal,
   });
