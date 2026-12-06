@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { ProgressBar, buttonClasses, cn } from "@expense-bot/ui";
-import { botHandle, deepLink } from "../telegram";
+import type { TelegramBot } from "../telegram";
 import { CODE_TTL_SECONDS } from "../useTelegramLink";
 import { CopyIcon, SendIcon } from "./Icons";
 import { LinkQrCode } from "./LinkQrCode";
 import { PanelTitle, PanelText } from "./StagePanels";
 
 export interface CodePanelProps {
+  bot: TelegramBot;
   code: string;
   secondsLeft: number;
 }
@@ -25,9 +26,9 @@ function formatTimeLeft(seconds: number) {
 }
 
 /** A code waiting for the bot: one-tap deep link, copy for another device, QR on large screens. */
-export function CodePanel({ code, secondsLeft }: CodePanelProps) {
+export function CodePanel({ bot, code, secondsLeft }: CodePanelProps) {
   const [copy, setCopy] = useState<CopyStatus>("idle");
-  const link = deepLink(code);
+  const link = bot.deepLink(code);
 
   useEffect(() => {
     if (copy === "idle") return;
@@ -48,7 +49,7 @@ export function CodePanel({ code, secondsLeft }: CodePanelProps) {
         <PanelTitle>Mandale este código al bot</PanelTitle>
         <PanelText>
           Abrí Telegram con el botón y tocá <strong className="text-ink">Iniciar</strong>. Si preferís, copiá
-          el código y mandáselo a <strong className="text-ink">{botHandle}</strong>.
+          el código y mandáselo a <strong className="text-ink">{bot.handle}</strong>.
         </PanelText>
       </div>
 

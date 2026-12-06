@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
 import { Button } from "@expense-bot/ui";
 import { ChatPreview } from "./components/ChatPreview";
 import { CodePanel } from "./components/CodePanel";
 import { LinkSteps } from "./components/LinkSteps";
-import { ExpiredPanel, LinkedPanel, StartPanel } from "./components/StagePanels";
+import { ExpiredPanel, LinkedPanel, MisconfiguredPanel, StartPanel } from "./components/StagePanels";
+import { telegramBot, type TelegramBot } from "./telegram";
 import { useTelegramLink } from "./useTelegramLink";
 
 // Read by screen readers when the screen changes by itself.
@@ -19,6 +21,28 @@ const announcements = {
 
 /** Links Telegram with a single-use code, from design/screens/link/Vincular.dc.html. */
 export function TelegramLinkView() {
+  if (!telegramBot) return <MisconfiguredView />;
+  return <LinkFlow bot={telegramBot} />;
+}
+
+/** No bot configured: no code, link, QR or handle, since they would point to a guessed bot. */
+function MisconfiguredView() {
+  useEffect(() => {
+    if (process.env.NODE_ENV === "development") {
+      console.error("NEXT_PUBLIC_TELEGRAM_BOT is not set: set the bot username in .env.local and restart `next dev`.");
+    }
+  }, []);
+
+  return (
+    <div className="mx-auto flex w-full max-w-300 flex-col px-4 py-6 min-[820px]:px-6 min-[820px]:pt-12 min-[820px]:pb-18">
+      <section className="flex flex-col rounded-xl border border-border bg-surface-000 p-6 min-[820px]:p-11">
+        <MisconfiguredPanel />
+      </section>
+    </div>
+  );
+}
+
+function LinkFlow({ bot }: { bot: TelegramBot }) {
   const { state, lastCode, secondsLeft, generate, generating, generateFailed, retryCheck } =
     useTelegramLink();
   const generateProps = { onGenerate: generate, generating, failed: generateFailed };
@@ -53,8 +77,8 @@ export function TelegramLinkView() {
           {state.stage !== "checking" && state.stage !== "check-failed" && (
             <div key={state.stage} className="flex flex-col gap-7 motion-safe:animate-pop-in">
               {state.stage === "start" && <StartPanel {...generateProps} />}
-              {state.stage === "code" && <CodePanel code={state.code} secondsLeft={secondsLeft} />}
-              {state.stage === "linked" && <LinkedPanel />}
+              {state.stage === "code" && <CodePanel bot={bot} code={state.code} secondsLeft={secondsLeft} />}
+              {state.stage === "linked" && <LinkedPanel bot={bot} />}
               {state.stage === "expired" && <ExpiredPanel {...generateProps} />}
             </div>
           )}

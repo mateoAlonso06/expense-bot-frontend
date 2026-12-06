@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Button, buttonClasses, cn } from "@expense-bot/ui";
-import { chatUrl } from "../telegram";
+import type { TelegramBot } from "../telegram";
 import { CheckIcon, ClockIcon, LockIcon } from "./Icons";
 
 /** 40px title from the design on large screens; no token between display-m and display-l. */
@@ -66,7 +66,7 @@ export function StartPanel(props: GenerateProps) {
   );
 }
 
-export function LinkedPanel() {
+export function LinkedPanel({ bot }: { bot: TelegramBot }) {
   return (
     <>
       <StageIcon className="bg-brand-tint text-brand">
@@ -81,7 +81,7 @@ export function LinkedPanel() {
       </div>
       <div className="flex flex-wrap gap-3">
         <a
-          href={chatUrl}
+          href={bot.chatUrl}
           target="_blank"
           rel="noopener noreferrer"
           className={cn(buttonClasses({ size: "lg" }), "no-underline")}
@@ -93,6 +93,19 @@ export function LinkedPanel() {
         </Link>
       </div>
     </>
+  );
+}
+
+/** Shown instead of the flow when the bot username is not configured. */
+export function MisconfiguredPanel() {
+  return (
+    <div role="alert" className="flex flex-col gap-3">
+      <PanelTitle>No podemos vincular Telegram ahora</PanelTitle>
+      <PanelText>
+        Falta configurar el bot de Telegram en este panel, así que por ahora no se puede vincular.
+        Probá de nuevo más tarde.
+      </PanelText>
+    </div>
   );
 }
 
