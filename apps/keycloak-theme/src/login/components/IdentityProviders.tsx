@@ -7,6 +7,12 @@ export type IdentityProvider = {
     loginUrl: string;
 };
 
+// The realm's display name can be a whole phrase (e.g. "Iniciar sesión con Google"),
+// so known providers use their plain brand name after the verb.
+const providerNames: Record<string, string | undefined> = {
+    google: "Google"
+};
+
 /**
  * One button per identity provider configured in the realm (Google today).
  * Each one links to Keycloak's broker endpoint for that provider.
@@ -35,7 +41,7 @@ export function IdentityProviders(props: {
                         )}
                     >
                         {provider.providerId === "google" && <GoogleIcon />}
-                        {verb} {provider.displayName}
+                        {verb} {providerNames[provider.providerId] ?? provider.displayName}
                     </a>
                 </li>
             ))}
