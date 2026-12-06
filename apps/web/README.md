@@ -23,3 +23,5 @@ Login, registration and verification emails are NOT rendered here: they live in
 - `pnpm lint` / `pnpm typecheck`
 
 Copy `.env.example` to `.env.local` and fill in the values.
+
+`NEXT_PUBLIC_TELEGRAM_BOT` is the bot's username, without the `@` (e.g. `resiai_bot`). The Telegram link screen builds its `https://t.me/<bot>?start=<code>` deep link and QR from it. Like every `NEXT_PUBLIC_` variable, it is inlined at build time.
