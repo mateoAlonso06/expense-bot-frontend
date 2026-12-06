@@ -25,7 +25,7 @@ pnpm exec keycloakify own --path email/html/email-verification.ftl
 
 ## Building and testing
 
-- `pnpm build-keycloak-theme` → JARs in `dist_keycloak/` (requires Maven).
+- `pnpm build-keycloak-theme` → one JAR for Keycloak 26 in `dist_keycloak/` (requires Maven).
 - `pnpm exec keycloakify start-keycloak` → local Keycloak in Docker with the theme loaded.
 
 Deploy the JAR into Keycloak's `providers/` directory and select the `expense-bot` theme in the realm settings.
