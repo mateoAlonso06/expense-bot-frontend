@@ -19,6 +19,7 @@ The look is **clear, friendly and precise**: a green-biased off-white ground, on
 - `brand` is the only accent. Use it for the primary action, links, check marks, progress and the "AI" in the wordmark. White text on `brand` passes 4.5:1; `mint` does **not** work as text on light grounds, keep it for `surface-inverse`.
 - `surface-inverse` makes one contrast band per page (the panel section) and the primary dark button.
 - Category colors (`cat-*-bg` / `cat-*-fg`) are semantic, not decorative: one pair per category, always used together on chips, transaction icons and chart bars.
+- `danger` / `danger-tint` mark form errors only (field messages, invalid inputs, error alerts). Provisional until the auth error states are designed.
 - `sky`, `lilac`, `brand-tint` are only for the hero's soft radial glows. Keep them subtle, never a full-bleed gradient wash.
 
 ## Typography

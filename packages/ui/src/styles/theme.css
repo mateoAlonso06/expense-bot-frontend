@@ -31,6 +31,8 @@
   --color-on-brand: #ffffff; /* text on brand */
   --color-mint: #7cf0b4; /* only on surface-inverse, never text on light */
   --color-bubble-user: #d6f5e3;
+  --color-danger: #a3223f; /* form errors; provisional, same as cat-health-fg */
+  --color-danger-tint: #fde8ec; /* error alert background; provisional */
 
   /* Decorative only: hero glows and banknote motif */
   --color-sky: #d7ecfa;
@@ -253,6 +255,8 @@
     --color-brand-tint: #163d2a;
     --color-on-brand: #0f1a14;
     --color-bubble-user: #1e4a33;
+    --color-danger: #f4a3b4;
+    --color-danger-tint: #3f1820;
 
     --color-sky: #12283a;
     --color-lilac: #241d38;

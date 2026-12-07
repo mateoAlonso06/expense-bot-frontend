@@ -45,6 +45,24 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      # Builds the web app and the Keycloak theme bundle (not the .jar, which needs Maven).
+      # Builds the web app and the Keycloak theme bundle.
       - name: Build
         run: pnpm build
+
+      # Keycloakify packages the theme bundle into a JAR with Maven.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Packages the bundle from the Build step into the theme JAR, so a broken theme
+      # fails the PR. Nothing is published: delivery is tracked in mateoAlonso06/expense-bot#50.
+      - name: Build Keycloak theme JAR
+        working-directory: apps/keycloak-theme
+        run: |
+          pnpm exec keycloakify build
+          jars=$(find dist_keycloak -maxdepth 1 -name '*.jar' | wc -l)
+          if [ "$jars" -ne 1 ]; then
+            echo "Expected exactly one theme JAR in dist_keycloak, found $jars"
+            exit 1
+          fi

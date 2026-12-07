@@ -10,7 +10,13 @@ export default defineConfig({
         tailwindcss(),
         keycloakify({
             themeName: "expense-bot",
-            accountThemeImplementation: "none"
+            accountThemeImplementation: "none",
+            // Keycloak 26 only: one JAR, so the providers folder never holds two
+            // themes with the same name.
+            keycloakVersionTargets: {
+                "22-to-25": false,
+                "all-other-versions": true
+            }
         })
     ]
 });
