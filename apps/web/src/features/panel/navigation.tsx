@@ -16,6 +16,7 @@ export const PANEL_NAV: PanelNavItem[] = [
   },
   {
     label: "Análisis",
+    href: "/analisis",
     icon: (
       <>
         <path d="M21 12A9 9 0 1 1 12 3v9z" />
