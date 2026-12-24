@@ -38,11 +38,11 @@ export function SummaryCards({ totals, summary, isCurrent }: SummaryCardsProps) 
       <Figure
         label={isCurrent ? "Proyección de cierre" : "Cierre del mes"}
         amount={isCurrent ? projection : totals.total}
-        note={isCurrent ? "El alquiler se cuenta una sola vez." : "Mes cerrado."}
+        note={isCurrent ? "Si seguís al mismo ritmo." : "Mes cerrado."}
       />
       <Figure
-        label="Promedio diario sin Vivienda"
-        shortLabel="Por día, sin Vivienda"
+        label="Promedio diario"
+        shortLabel="Por día"
         amount={dailyAverage}
         note="Lo que gastás en el día a día."
       />

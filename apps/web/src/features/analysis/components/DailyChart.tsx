@@ -8,25 +8,16 @@ interface DailyChartProps {
   month: string;
   isCurrent: boolean;
   daily: { data?: TotalsOverTime; failed: boolean; retry: () => void };
-  withHousing: boolean;
-  onToggleHousing: () => void;
 }
 
-export function DailyChart({ month, isCurrent, daily, withHousing, onToggleHousing }: DailyChartProps) {
+export function DailyChart({ month, isCurrent, daily }: DailyChartProps) {
   return (
     <section className="flex flex-col gap-3 rounded-lg border border-border bg-surface-000 p-4.5 min-[820px]:gap-4.5 min-[820px]:p-7">
-      <div className="flex flex-wrap items-center justify-between gap-2 min-[820px]:gap-3">
-        <h2 className="m-0 font-display text-body font-bold tracking-[-0.02em] min-[820px]:text-body-l">
-          Gasto por día
-        </h2>
-        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-label font-normal text-ink-muted min-[820px]:gap-2.5">
-          <input type="checkbox" checked={withHousing} onChange={onToggleHousing} className="m-0 size-5 accent-brand" />
-          <span className="min-[820px]:hidden">Con Vivienda</span>
-          <span className="hidden min-[820px]:inline">Incluir Vivienda</span>
-        </label>
-      </div>
+      <h2 className="m-0 font-display text-body font-bold tracking-[-0.02em] min-[820px]:text-body-l">
+        Gasto por día
+      </h2>
       {daily.data ? (
-        <Bars month={month} isCurrent={isCurrent} totals={daily.data} withHousing={withHousing} />
+        <Bars month={month} isCurrent={isCurrent} totals={daily.data} />
       ) : (
         <RequestState failed={daily.failed} onRetry={daily.retry} />
       )}
@@ -38,10 +29,9 @@ interface BarsProps {
   month: string;
   isCurrent: boolean;
   totals: TotalsOverTime;
-  withHousing: boolean;
 }
 
-function Bars({ month, isCurrent, totals, withHousing }: BarsProps) {
+function Bars({ month, isCurrent, totals }: BarsProps) {
   const lastReal = dayOfMonth(totals.to);
   const today = isCurrent ? lastReal : null;
   const amounts = new Map(totals.points.map((point) => [dayOfMonth(point.start), point.total]));
@@ -54,7 +44,7 @@ function Bars({ month, isCurrent, totals, withHousing }: BarsProps) {
   const short = monthAbbreviation(month);
 
   const chartLabel =
-    `Gasto diario de ${monthName(month)}, ${withHousing ? "con" : "sin"} Vivienda.` +
+    `Gasto diario de ${monthName(month)}.` +
     (max > 0 ? ` Máximo ${formatAmount(max)} el ${maxDay}.` : " Sin gastos.");
 
   return (

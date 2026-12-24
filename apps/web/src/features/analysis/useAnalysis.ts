@@ -39,21 +39,20 @@ export function useCategoryTotals(month: string) {
   return useRequest(load);
 }
 
-/** Totals by day. `ready` waits for the category ids that `excludeCategoryId` comes from. */
-export function useDailyTotals(month: string, ready: boolean, excludeCategoryId?: string) {
+/** Totals by day of the month. */
+export function useDailyTotals(month: string) {
   const load = useCallback(
-    (signal: AbortSignal) =>
-      fetchTotalsOverTime(firstDay(month), lastDay(month), "day", excludeCategoryId, signal),
-    [month, excludeCategoryId],
+    (signal: AbortSignal) => fetchTotalsOverTime(firstDay(month), lastDay(month), "day", signal),
+    [month],
   );
-  return useRequest(ready ? load : null);
+  return useRequest(load);
 }
 
-/** Totals of the six months ending in `month`, Vivienda included. */
+/** Totals of the six months ending in `month`. */
 export function useSixMonthTotals(month: string) {
   const load = useCallback(
     (signal: AbortSignal) =>
-      fetchTotalsOverTime(firstDay(addMonths(month, -5)), lastDay(month), "month", undefined, signal),
+      fetchTotalsOverTime(firstDay(addMonths(month, -5)), lastDay(month), "month", signal),
     [month],
   );
   return useRequest(load);

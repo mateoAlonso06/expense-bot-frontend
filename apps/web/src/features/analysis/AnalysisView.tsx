@@ -15,12 +15,11 @@ import { useCategoryTotals, useDailyTotals, useSixMonthTotals } from "./useAnaly
 export function AnalysisView() {
   const [today] = useState(() => currentMonth());
   const [month, setMonth] = useState(today);
-  const [withHousing, setWithHousing] = useState(false);
   const isCurrent = month === today;
 
   const totals = useCategoryTotals(month);
   const summary = totals.data && summarize(totals.data, month);
-  const daily = useDailyTotals(month, summary !== undefined, withHousing ? undefined : summary?.housingId);
+  const daily = useDailyTotals(month);
   const sixMonths = useSixMonthTotals(month);
 
   return (
@@ -30,13 +29,7 @@ export function AnalysisView() {
       {totals.data && summary ? (
         <>
           <SummaryCards totals={totals.data} summary={summary} isCurrent={isCurrent} />
-          <DailyChart
-            month={month}
-            isCurrent={isCurrent}
-            daily={daily}
-            withHousing={withHousing}
-            onToggleHousing={() => setWithHousing((value) => !value)}
-          />
+          <DailyChart month={month} isCurrent={isCurrent} daily={daily} />
           <CategoryCards categories={totals.data.byCategory} />
           <SixMonthChart month={month} projection={isCurrent ? summary.projection : null} totals={sixMonths} />
         </>
