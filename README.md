@@ -4,7 +4,7 @@ Frontend monorepo for Expense Bot. The backend is a separate Spring Boot REST AP
 
 ```
 apps/
-  web/              Next.js — landing page (public) + dashboard and Telegram linking (authenticated)
+  web/              Next.js — landing page (public) + dashboard, analysis and Telegram linking (authenticated)
   keycloak-theme/   Keycloakify — Keycloak login, registration and email themes
 packages/
   ui/               Shared design system (tokens + React components, Tailwind v4)
