@@ -8,6 +8,9 @@ const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const LoginResetPassword = lazy(() => import("./pages/LoginResetPassword"));
 const LoginVerifyEmail = lazy(() => import("./pages/LoginVerifyEmail"));
+const LoginUpdatePassword = lazy(() => import("./pages/LoginUpdatePassword"));
+const Info = lazy(() => import("./pages/Info"));
+const ErrorPage = lazy(() => import("./pages/Error"));
 const UserProfileFormFields = lazy(
     () => import("keycloakify/login/UserProfileFormFields")
 );
@@ -31,6 +34,12 @@ export default function KcPage(props: { kcContext: KcContext }) {
                         return <LoginResetPassword kcContext={kcContext} />;
                     case "login-verify-email.ftl":
                         return <LoginVerifyEmail kcContext={kcContext} />;
+                    case "login-update-password.ftl":
+                        return <LoginUpdatePassword kcContext={kcContext} />;
+                    case "info.ftl":
+                        return <Info kcContext={kcContext} i18n={i18n} />;
+                    case "error.ftl":
+                        return <ErrorPage kcContext={kcContext} />;
                     // Pages without a resiAI design keep Keycloakify's default look.
                     default:
                         return (

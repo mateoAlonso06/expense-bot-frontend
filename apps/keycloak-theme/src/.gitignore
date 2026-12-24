@@ -1,6 +1,11 @@
 # This file is managed by Keycloakify, do not edit it manually.
 
 # === Owned files start ===
+# email/html/email-verification.ftl
+# email/html/password-reset.ftl
+# email/html/template.ftl
+# email/text/email-verification.ftl
+# email/text/password-reset.ftl
 # === Owned files end =====
 
 # === @keycloakify/email-native v260007.0.0 ===
@@ -8,7 +13,6 @@
 /email/html/email-test.ftl
 /email/html/email-update-confirmation.ftl
 /email/html/email-verification-with-code.ftl
-/email/html/email-verification.ftl
 /email/html/event-login_error.ftl
 /email/html/event-remove_credential.ftl
 /email/html/event-remove_totp.ftl
@@ -20,8 +24,6 @@
 /email/html/executeActions.ftl
 /email/html/identity-provider-link.ftl
 /email/html/org-invite.ftl
-/email/html/password-reset.ftl
-/email/html/template.ftl
 /email/messages/messages_ar.properties
 /email/messages/messages_ca.properties
 /email/messages/messages_cs.properties
@@ -54,7 +56,6 @@
 /email/text/email-test.ftl
 /email/text/email-update-confirmation.ftl
 /email/text/email-verification-with-code.ftl
-/email/text/email-verification.ftl
 /email/text/event-login_error.ftl
 /email/text/event-remove_credential.ftl
 /email/text/event-remove_totp.ftl
@@ -66,4 +67,3 @@
 /email/text/executeActions.ftl
 /email/text/identity-provider-link.ftl
 /email/text/org-invite.ftl
-/email/text/password-reset.ftl
