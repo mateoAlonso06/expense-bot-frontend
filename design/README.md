@@ -28,7 +28,7 @@ The artifacts may change after this copy was taken. If they differ, ask which on
 | Dashboard: expenses by day | `screens/dashboard/Movimientos.dc.html`, `MovimientosMobile.dc.html` | `apps/web`, `(app)/dashboard` |
 | Dashboard: analysis | `screens/dashboard/Analisis.dc.html`, `AnalisisMobile.dc.html` | `apps/web`, authenticated route (path to define) |
 | Dashboard: limits | `screens/dashboard/Limites.dc.html`, `LimitesMobile.dc.html` | `apps/web`, authenticated route (path to define) |
-| Dashboard: settings | `screens/dashboard/Ajustes.dc.html`, `AjustesMobile.dc.html` | `apps/web`, authenticated route (path to define) |
+| Dashboard: settings | `screens/dashboard/Ajustes.dc.html`, `AjustesMobile.dc.html` | `apps/web`, `(app)/ajustes` |
 | Dashboard shell: header, footer | `screens/dashboard/Header.dc.html`, `Footer.dc.html` | `apps/web`, `(app)/layout.tsx` |
 | Dashboard shell (mobile): header, bottom tab bar | `screens/dashboard/MobileHeader.dc.html`, `MobileTabBar.dc.html` | `apps/web`, `(app)/layout.tsx` |
 | Category icon tile | `screens/dashboard/CatIcon.dc.html` | `packages/ui`, atom (`CategoryIcon`) |

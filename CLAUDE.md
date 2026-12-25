@@ -40,7 +40,7 @@ packages/ui/
   src/index.ts                  Public API (re-exports every layer)
 apps/web/src/
   app/(marketing)/              Public routes (landing)
-  app/(app)/                    Authenticated routes (dashboard, telegram)
+  app/(app)/                    Authenticated routes (dashboard, analisis, telegram, ajustes)
   features/<feature>/           Feature code: landing, dashboard, telegram-link
   lib/api, lib/auth             Backend client and Keycloak session
 apps/keycloak-theme/src/login/  KcPage.tsx switches on kcContext.pageId
