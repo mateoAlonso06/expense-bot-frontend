@@ -54,6 +54,31 @@ export async function getAccessToken(): Promise<string> {
   return keycloak.token;
 }
 
+export interface Account {
+  name: string;
+  email: string;
+}
+
+/** Name and email from the access token. Call it only under a session. */
+export function getAccount(): Account {
+  const claims = keycloak?.tokenParsed;
+  const email: string = claims?.email ?? "";
+  return { name: claims?.name || email, email };
+}
+
+/** Leaves for Keycloak's "update profile" page, which returns to the given panel path. */
+export async function updateProfile(returnPath: string) {
+  await keycloak?.login({ action: "UPDATE_PROFILE", redirectUri: window.location.origin + returnPath });
+}
+
+/**
+ * Leaves for Keycloak's "update password" page, which returns to the given panel path.
+ * The password is typed into Keycloak only, never into the panel.
+ */
+export async function changePassword(returnPath: string) {
+  await keycloak?.login({ action: "UPDATE_PASSWORD", redirectUri: window.location.origin + returnPath });
+}
+
 /** Ends the Keycloak session too, then returns to the landing. */
 export async function signOut() {
   await keycloak?.logout({ redirectUri: `${window.location.origin}/` });
