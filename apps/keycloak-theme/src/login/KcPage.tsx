@@ -9,6 +9,7 @@ const Register = lazy(() => import("./pages/Register"));
 const LoginResetPassword = lazy(() => import("./pages/LoginResetPassword"));
 const LoginVerifyEmail = lazy(() => import("./pages/LoginVerifyEmail"));
 const LoginUpdatePassword = lazy(() => import("./pages/LoginUpdatePassword"));
+const LoginUpdateProfile = lazy(() => import("./pages/LoginUpdateProfile"));
 const Info = lazy(() => import("./pages/Info"));
 const ErrorPage = lazy(() => import("./pages/Error"));
 const UserProfileFormFields = lazy(
@@ -36,6 +37,8 @@ export default function KcPage(props: { kcContext: KcContext }) {
                         return <LoginVerifyEmail kcContext={kcContext} />;
                     case "login-update-password.ftl":
                         return <LoginUpdatePassword kcContext={kcContext} />;
+                    case "login-update-profile.ftl":
+                        return <LoginUpdateProfile kcContext={kcContext} />;
                     case "info.ftl":
                         return <Info kcContext={kcContext} i18n={i18n} />;
                     case "error.ftl":
